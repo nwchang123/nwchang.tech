@@ -1,17 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>NW Chang</title>
-    <!-- Until the portfolio is ready, the home page goes straight to Still Here. -->
-    <meta http-equiv="refresh" content="0; url=/still-here/" />
-    <style>
-      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #05070a; }
-      a { color: #e9e4d8; font: 16px Georgia, serif; }
-    </style>
-  </head>
-  <body>
-    <a href="/still-here/">Still Here: Flight 73</a>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/* a refresh always plays the opening again, wherever the page was left; back and forward still go where they should */
+history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+addEventListener('popstate', () => { const e = document.getElementById(location.hash.slice(1)); e ? e.scrollIntoView() : scrollTo(0, 0); });
+</script>
+<title>Ngu Wen Chang, software engineer</title>
+<meta name="description" content="Ngu Wen Chang is a software engineer in Malaysia who builds full-stack products with AI and automation.">
+<link rel="canonical" href="https://nwchang.tech/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#fdfdfd">
+<meta property="og:type" content="website"><meta property="og:url" content="https://nwchang.tech/"><meta property="og:title" content="Wen Chang"><meta property="og:description" content="Software engineer in Malaysia. Full-stack products with AI and automation."><meta property="og:image" content="https://nwchang.tech/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,800&family=Hanken+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&text=%E4%B8%B9%E4%BB%81%E5%85%9A%E5%86%AC%E5%8D%8A%E5%8F%82%E5%9C%B0%E5%A4%8F%E5%AD%90%E5%B1%B1%E5%B7%9D%E5%BD%92%E5%BD%93%E6%9C%AF%E6%9D%8F%E6%9D%9E%E6%9E%9D%E6%9E%B8%E6%9F%8F%E6%9F%B4%E6%A0%80%E6%A1%82%E6%A1%83%E6%A1%94%E6%A2%97%E7%86%9F%E7%89%9B%E7%94%98%E7%99%BD%E7%9A%AE%E7%BA%A2%E7%BF%98%E8%83%A1%E8%86%9D%E8%8A%8D%E8%8A%8E%E8%8A%A9%E8%8A%AA%E8%8A%B1%E8%8B%93%E8%8C%AF%E8%8D%89%E8%8D%AF%E8%8D%B7%E8%8F%8A%E8%96%84%E8%BF%9E%E9%99%88%E9%BA%A6%E9%BA%BB%E9%BB%84&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#0d0e12;--soft:#54565f;--gut:clamp(20px,3.4vw,56px);--big:clamp(2.6rem,5.2vw,5.6rem)}*{box-sizing:border-box;min-width:0}
+html{background:#fdfdfd;scrollbar-width:none}body{margin:0;color:var(--ink);font:500 clamp(1.0625rem,1.2vw,1.25rem)/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}h2{font:800 var(--big)/1 "Bodoni Moda","Bodoni MT",Didot,serif;letter-spacing:-.02em;text-wrap:balance}h2+p{margin-top:.9em;max-width:24em;color:var(--soft)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}:focus-visible{outline:2px solid #2447ff;outline-offset:5px;border-radius:2px}
+#paper{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:0;opacity:0}#hold{position:absolute;top:0;left:0;width:100%;height:200vh;height:200lvh;z-index:1;pointer-events:none;mix-blend-mode:multiply}.flat #hold{height:100vh;height:100lvh}#cv{position:sticky;top:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;pointer-events:auto;background:#030406}.lit #cv{background:none}@media(prefers-reduced-motion:reduce){:root:not(.lit) #cv{visibility:hidden}}
+main{position:relative;z-index:2;pointer-events:none}main button,main a,.copy{pointer-events:auto}
+.hero{height:100vh;height:100lvh;position:relative}.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nib{position:absolute;left:50%;bottom:16%;width:1px;height:1px}
+#bar{position:fixed;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--gut)*.42) var(--gut);color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.done #bar,.down #bar{opacity:1;visibility:visible}#bar nav{display:flex;gap:1.7em}#bar a{color:inherit;pointer-events:auto;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;text-underline-offset:.28em;text-decoration-thickness:1px}#bar a:hover{text-decoration:underline}#bar :focus-visible{outline-color:#fff}#home{font:800 1.5rem/1 "Bodoni Moda","Bodoni MT",Didot,serif;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.down #home{opacity:1;visibility:visible}.done :is(#home,.foot){will-change:opacity}
+.foot{position:absolute;z-index:4;right:var(--gut);top:100vh;top:100lvh;transform:translateY(calc(-100% - var(--gut)*.95));color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .7s}.done .foot{opacity:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}.fall{height:70vh}#flight{height:calc(100vh + max(190vh,1700px))}#waydaz,#reel{height:calc(100vh + max(140vh,1250px))}#clinic{height:calc(100vh + max(130vh,1150px))}#more{height:150vh}#about{height:150vh}#end{height:100vh;height:100svh}#flight .stage,#reel .stage,#more .stage,#about .stage,#end .stage{color:#fff;background:#04060c}#waydaz .stage{background:#d6f84c}.inked .stage{background:none!important}.inked #flight h2,.inked #end h2,.inked #reel h2,.inked #rx b,.inked #also h3,.inked #about h2,.inked #fix,.inked #fix i{color:#0000}
+.stage p{margin:0}.stage nav{display:flex;flex-wrap:wrap;gap:0 1.8em}.stage a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:.28em;text-decoration-thickness:1px}#flight p,#waydaz p,#reel p,#more p,#about p,#end p{color:inherit}#flight nav:focus-within{opacity:1!important}#flight :focus-visible,#more :focus-visible,#about :focus-visible,#end :focus-visible{outline-color:#fff}ol,ul{list-style:none;margin:0;padding:0}#prep{position:fixed;left:0;bottom:0;z-index:3;color:#505050;pointer-events:none;opacity:.004;will-change:opacity;animation:prep 1.6s linear both}#prep b{font:800 5.6vw/1 "Bodoni Moda",serif}.inked #prep,.flat #prep{display:none}:root:not(.inked,.flat) :is(#stops li,#tale){opacity:0}@keyframes prep{to{opacity:.0055}}.still{display:none}.inked :is(#lede,#stops li,#tale,#flight nav,.note,#lanes li,#rx span,#also div,#why,#end p,#end a){will-change:opacity}
+.head{position:absolute;left:var(--gut);right:var(--gut);top:13%;text-align:center}#flight h2{font-size:min(8.6vw,19vh)}#lede{margin:1.5em auto 0;max-width:27em;text-wrap:balance}
+#stops li,#tale{position:absolute;left:var(--gut);top:50%;transform:translateY(-50%);width:min(44vw,34em);transition:opacity .28s}#stops b{display:block;font:800 clamp(2.8rem,5.6vw,6.4rem)/1 "Bodoni Moda","Bodoni MT",Didot,serif;letter-spacing:-.02em;margin-bottom:.22em}#tale{width:min(38vw,27em);display:grid;gap:1em}#flight nav{position:absolute;left:var(--gut);bottom:calc(var(--gut)*.7)}
+.note{position:absolute;left:var(--gut);width:min(34vw,27em);display:grid;gap:.9em;justify-items:start}.note h2{margin-bottom:.12em;white-space:nowrap}.note h2+p{color:var(--ink);margin:0}.note p{color:var(--soft);text-wrap:pretty}#reel .note{top:13%}#clinic .note{top:13%}#waydaz .note{bottom:calc(var(--gut)*.7)}
+#lanes{position:absolute;left:var(--gut);bottom:5.5%}#lanes li{height:3.3vh;font-size:min(1em,2.35vh);line-height:3.3vh;width:max-content;transition:opacity .5s}#rx{position:absolute;left:var(--gut);bottom:8%;width:36vw}#rx li{display:flex;justify-content:space-between;align-items:baseline}#rx b{font:800 min(2.75vw,5vh)/1.62 "Bodoni Moda","Bodoni MT",Didot,serif;letter-spacing:-.012em;white-space:nowrap}#rx span{font-variant-numeric:tabular-nums;color:var(--soft)}
+#also{position:absolute;left:var(--gut);right:var(--gut);top:50%;transform:translateY(-50%);display:grid;gap:min(9vh,5em)}#also li{display:grid;grid-template-columns:1.62fr 1fr;gap:0 4vw;align-items:center}#also h3{margin:0;font:800 min(6.1vw,13vh)/1 "Bodoni Moda","Bodoni MT",Didot,serif;letter-spacing:-.02em;white-space:nowrap}#also p{max-width:30em;text-wrap:pretty}
+#about h2{position:absolute;left:var(--gut);top:15%;width:min(66vw,126vh);font-size:min(5.5vw,10.4vh);line-height:1.04}.tap{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(var(--gut)*1.1);display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:flex-end}#why{max-width:27em;display:grid;gap:.9em}#fix{font:800 min(23vw,42vh)/.78 "Bodoni Moda","Bodoni MT",Didot,serif;letter-spacing:-.02em;white-space:nowrap}#fix i{font-style:normal;color:#ff6a1c}#fix.ok i{color:inherit}
+#end .stage{display:grid;place-content:center;justify-items:center;gap:1.2em;text-align:center}#end h2{font-size:min(13vw,32vh)}
+@media(max-aspect-ratio:23/20){.head{top:9%}#flight h2{font-size:min(14.8vw,12vh);max-width:6em;margin:auto}#stops li,#tale{top:auto;transform:none;bottom:calc(var(--gut) + 66px);width:auto;right:var(--gut)}#stops li{min-height:8.4em}#tale{gap:.7em}.note{width:auto;right:var(--gut);gap:.6em}.note h2{font-size:min(12.5vw,7vh)}#reel .note,#clinic .note,#waydaz .note{top:9.5%;bottom:auto}#lanes{bottom:29%}#lanes li{height:2.45vh;line-height:2.45vh;font-size:min(.9375rem,2vh)}#rx{right:var(--gut);width:auto;bottom:48.5%}#rx b{font-size:min(6.2vw,3.3vh);line-height:1.5}#also{gap:5.5vh}#also li{grid-template-columns:1fr;gap:.7em}#also h3{font-size:min(9.9vw,7vh)}#end h2{font-size:min(18vw,20vh)}#about h2{top:12%;width:auto;right:var(--gut);font-size:min(10.6vw,6vh)}.tap{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1.6em;bottom:calc(var(--gut) + 3vh)}#fix{font-size:min(38vw,24vh)}#bar nav{gap:1.1em}.foot{max-width:9.5em;text-align:right;text-wrap:balance}}
+.flat #paper,.nogl #cv{display:none}.nogl .hero h1{clip-path:none;inset:0;width:auto;height:auto;display:grid;place-items:center;font:800 12vw/1 "Bodoni Moda",Didot,serif;letter-spacing:-.02em;text-transform:uppercase}
+.flat .fall{display:none}.flat .scene,.flat .scene .stage{height:auto!important}.flat .stage{position:relative;padding:14vh var(--gut);display:grid;gap:3em}.flat .stage *{position:static!important;transform:none!important;width:auto;text-align:left}.flat .still{display:block;width:100%;max-height:76vh;object-fit:cover}.flat #stops{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:1.6em}.flat #stops b{font-size:1.7rem}.flat #lanes{columns:3 12em}.flat #rx{max-width:34em}.flat #also li{gap:1em 4vw}.flat #end .stage{min-height:100svh}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="paper" aria-hidden="true"></canvas>
+<div id="hold"><canvas id="cv" aria-hidden="true"></canvas></div>
+<header id="bar"><nav aria-label="Page"><a href="#flight">Work</a><a href="#about">About</a><a href="#end">Contact</a></nav><a id="home" href="#top">Wen Chang</a></header>
+<p class="foot">Software engineer in Malaysia</p>
+<main id="top">
+<section class="hero"><h1>Wen Chang</h1></section>
+<div class="fall"></div>
+<section id="flight" class="scene"><div class="stage"><div class="head"><h2 data-t="flight.name"></h2><p id="lede" data-t="flight.line"></p></div><img class="still" src="flight.jpg" alt="" loading="lazy">
+<ol id="stops"><li><b>Viking 1</b>The first successful landing on Mars</li><li><b>Pathfinder</b>It carried the first rover on Mars</li><li><b>Opportunity</b>It drove 45 km, further than a marathon</li><li><b>The parachute</b>It set Perseverance down in 2021</li><li><b>Ingenuity</b>Home again after 53,307 km</li></ol>
+<div id="tale"><p data-t="flight.more"></p><p data-t="flight.made"></p></div>
+<nav data-l="flight"></nav></div></section>
+<section id="waydaz" class="scene"><div class="stage"><div class="note"><h2 data-t="waydaz.name"></h2><p data-t="waydaz.line"></p><p data-t="waydaz.more"></p><nav data-l="waydaz"></nav></div><img class="still" src="waydaz.jpg" alt="" loading="lazy"></div></section>
+<section id="reel" class="scene"><div class="stage"><div class="note"><h2 data-t="reel.name"></h2><p data-t="reel.line"></p><p data-t="reel.more"></p></div><img class="still" src="reel.jpg" alt="" loading="lazy"><ol id="lanes"></ol></div></section>
+<section id="clinic" class="scene"><div class="stage"><div class="note"><h2 data-t="clinic.name"></h2><p data-t="clinic.line"></p><p data-t="clinic.more"></p></div><img class="still" src="clinic.jpg" alt="" loading="lazy"><ul id="rx"></ul></div></section>
+<section id="more" class="scene" aria-label="More projects"><div class="stage"><ul id="also"></ul></div></section>
+<section id="about" class="scene"><div class="stage"><h2>I build the interface, the backend and the automation in between.</h2>
+<div class="tap"><button type="button" id="fix" aria-describedby="why">RM<i>8</i></button><div id="why"><p>SnapCash, my expense app, reads receipts with AI. When it takes RM5 for RM8, one tap puts it right.</p><p>I am in my final year of Computer Science at University of Technology Sarawak, where I built SmartHelp+, a voice guide that talks older people through their phones. Until January 2027 I am also an intern at AJ Endless Asia (Q.AI).</p></div></div></div></section>
+<section id="end" class="scene"><div class="stage"><h2>Let’s talk</h2><p>Ngu Wen Chang</p><a href="https://github.com/nwchang123" target="_blank" rel="noopener">github.com/nwchang123</a></div></section>
+</main>
+<script src="projects.js"></script>
+<div id="prep" aria-hidden="true"><b>Viking 1</b><p>It landed from its twin</p><u>Source code</u></div>
+<script src="kit.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script>
+<script src="splash.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="koi.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="ink.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="main.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script>
+<script src="rawrk.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="maps.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="deep.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script><script src="ride.js" onerror="document.documentElement.classList.add('nogl','flat','lit','done')"></script>
+</body>
 </html>

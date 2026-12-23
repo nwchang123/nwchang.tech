@@ -277,18 +277,18 @@ void main(){
   let MOMENTS = null, raw = null; { const b = atob(SPLASH.img), d = new Uint8Array(b.length); for (let i = 0; i < d.length; i++) d[i] = b.charCodeAt(i); createImageBitmap(new Blob([d], { type: 'image/webp' }), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }).then(m => raw = m, () => raw = 'none'); }
 
   const N = kit.noise(gl), WORD = kit.tex(gl, 1, 1, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE), rnd = (a, b) => a + Math.random() * (b - a);
-  let vel, pre, dye, div, curl, goal, field, asp = 0, W, H, px, py, was = false, jets = [], bits = [], rips = [], stamps = [], well = null, drop = null, clock = 0, film = 0, real = 0, hue = 0, landed = false, drawn = null, pour = 0, seed = 0, armed = false, warm = 0, fine = 1, small = null, disc = null;
+  let vel, pre, dye, div, curl, goal, field, asp = 0, W, H, px, py, was = false, jets = [], bits = [], rips = [], stamps = [], well = null, drop = null, clock = 0, film = 0, real = 0, hue = 0, landed = false, drawn = null, pour = 0, seed = 0, armed = false, warm = 0, fine = 1, small = null, disc = null, asked = null, want = 1, tests = 0, best = 0; const judge = full => { want = Math.max(.7, Math.min(1, Math.sqrt(14 / full))); if (want > .9) want = 1; fine = Math.max(.6, Math.min(1, Math.sqrt(BUDGET / (full * want * want)))); if (fine > .92) fine = 1; };
   const ROUTE = gl.createTexture();
   /* how long ink from the drop needs to every point: quick through water, slow across dry paper */
-  function route(img) {
-    const h = 200, w = Math.max(2, Math.round(h * asp)), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+  function* route(img) {
+    const h = 200, w = Math.max(2, Math.round(h * asp)), c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); yield;
     const px = x.getImageData(0, 0, w, h).data, T = new Float32Array(w * h).fill(1e6), C = new Float32Array(w * h), q = Math.SQRT2, cx = w / 2, cy = h / 2;
     for (let i = 0; i < w * h; i++) C[i] = px[i * 4 + 3] > 90 ? 1 : 1.9;
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const d = Math.hypot(i + .5 - cx, j + .5 - cy); if (d < h * .06) T[j * w + i] = 0; }
-    for (let n = 0; n < 6; n++) { const f = n % 2 === 0; for (let a = 1; a < h - 1; a++) { const j = f ? a : h - 1 - a, o = f ? -w : w; for (const g of [1, -1]) for (let b = 1; b < w - 1; b++) { const i = j * w + (g > 0 ? b : w - 1 - b), m = C[i]; let v = T[i]; const p = T[i - g] + m, u = T[i + o] + m, l = T[i + o - 1] + q * m, r = T[i + o + 1] + q * m; if (p < v) v = p; if (u < v) v = u; if (l < v) v = l; if (r < v) v = r; T[i] = v; } } }
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const d = Math.hypot(i + .5 - cx, j + .5 - cy); if (d < h * .06) T[j * w + i] = 0; } yield;
+    for (let n = 0; n < 6; n++) { const f = n % 2 === 0; for (let a = 1; a < h - 1; a++) { const j = f ? a : h - 1 - a, o = f ? -w : w; for (const g of [1, -1]) for (let b = 1; b < w - 1; b++) { const i = j * w + (g > 0 ? b : w - 1 - b), m = C[i]; let v = T[i]; const p = T[i - g] + m, u = T[i + o] + m, l = T[i + o - 1] + q * m, r = T[i + o + 1] + q * m; if (p < v) v = p; if (u < v) v = u; if (l < v) v = l; if (r < v) v = r; T[i] = v; } if (a % 40 === 0) yield; } }
     let far = 1; for (let i = 0; i < w * h; i++) if (C[i] === 1 && T[i] < 1e5 && T[i] > far) far = T[i];
-    const soft = (A, n) => { let a = A, b = new Float32Array(w * h); for (let k = 0; k < n; k++) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let t = 0, m = 0; for (let g = -2; g <= 2; g++) { const u = j * w + Math.min(w - 1, Math.max(0, i + (k % 2 ? 0 : g))), z = k % 2 ? Math.min(h - 1, Math.max(0, j + g)) * w + i : u, e = a[z]; if (e < 1e5) { t += e; m++; } } b[j * w + i] = m ? t / m : 1e6; } a = b; b = new Float32Array(w * h); } return a; }, T1 = soft(T, 2), T2 = soft(T, 10);
-    const L = koi.leaves(asp), o = new Float32Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = Math.min(h - 2, Math.max(1, j)) * w + Math.min(w - 2, Math.max(1, i)), X = (i + .5) / h, Y = 1 - (j + .5) / h; let g = 2; for (let n = 0; n < 4; n++) if (L[n * 4 + 2] > 0) g = Math.min(g, Math.hypot(X - L[n * 4], Y - L[n * 4 + 1]) / L[n * 4 + 2] * .8 + n * .12); const e = ((h - 1 - j) * w + i) * 4; o[e] = T1[k] / far; o[e + 1] = g; o[e + 2] = T2[k] / far; }
+    const soft = function* (A, n) { let a = A, b = new Float32Array(w * h); for (let k = 0; k < n; k++) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { let t = 0, m = 0; for (let g = -2; g <= 2; g++) { const u = j * w + Math.min(w - 1, Math.max(0, i + (k % 2 ? 0 : g))), z = k % 2 ? Math.min(h - 1, Math.max(0, j + g)) * w + i : u, e = a[z]; if (e < 1e5) { t += e; m++; } } b[j * w + i] = m ? t / m : 1e6; } a = b; b = new Float32Array(w * h); yield; } return a; }, T1 = yield* soft(T, 2), T2 = yield* soft(T, 10);
+    const L = koi.leaves(asp), o = new Float32Array(w * h * 4); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = Math.min(h - 2, Math.max(1, j)) * w + Math.min(w - 2, Math.max(1, i)), X = (i + .5) / h, Y = 1 - (j + .5) / h; let g = 2; for (let n = 0; n < 4; n++) if (L[n * 4 + 2] > 0) g = Math.min(g, Math.hypot(X - L[n * 4], Y - L[n * 4 + 1]) / L[n * 4 + 2] * .8 + n * .12); const e = ((h - 1 - j) * w + i) * 4; o[e] = T1[k] / far; o[e + 1] = g; o[e + 2] = T2[k] / far; if (i === w - 1 && j % 40 === 0) yield; }
     gl.bindTexture(gl.TEXTURE_2D, ROUTE); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, o); for (const [k, z] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, z);
   }
   const FALL = .98, run = (P, to, o) => { kit.into(gl, to, W, H); P.set(o); kit.tri(gl); };
@@ -305,9 +305,14 @@ void main(){
     dye = kit.pair(gl, w(d), h(d)); goal = kit.target(gl, w(d), h(d)); field = kit.target(gl, w(200), h(200)); asp = a;
     gl.bindTexture(gl.TEXTURE_2D, goal.t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
   }
-  let owed = false;
-  function word() {
-    if (!drawn) return; if (!POND.ready() || !FIELD.ready()) { owed = true; return; } owed = false; const img = drawn(asp); kit.upload(gl, WORD, img); gl.bindTexture(gl.TEXTURE_2D, WORD); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); route(img); run(POND, goal, { asp, N: { t: N, i: 7 }, T: { t: WORD, i: 0 }, leaf: { v4: koi.leaves(asp) } }); gl.bindTexture(gl.TEXTURE_2D, goal.t); gl.generateMipmap(gl.TEXTURE_2D); run(FIELD, field, { asp, T: { t: goal.t, i: 0 } });
+  let owed = false, task = null;
+  function* letters() {
+    const img = drawn(asp); yield; kit.upload(gl, WORD, img); gl.bindTexture(gl.TEXTURE_2D, WORD); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); yield; yield* route(img); yield; run(POND, goal, { asp, N: { t: N, i: 7 }, T: { t: WORD, i: 0 }, leaf: { v4: koi.leaves(asp) } }); gl.bindTexture(gl.TEXTURE_2D, goal.t); gl.generateMipmap(gl.TEXTURE_2D); run(FIELD, field, { asp, T: { t: goal.t, i: 0 } });
+  }
+  const word = () => { if (drawn) { owed = true; task = null; if (landed) spell(); } };
+  function spell() {
+    if (!task) { if (!POND.ready() || !FIELD.ready()) return; task = letters(); }
+    const from = performance.now(); let d; do d = task.next().done; while (!d && (landed || performance.now() - from < 4)); if (d) { task = null; owed = false; }
   }
   const scale = (least = .56) => Math.max(least, Math.min(1, asp / 1.15));
   const ripple = (x, y, a) => { rips.unshift({ x, y, t: 0, a }); rips.length = Math.min(rips.length, NRIP); };
@@ -347,20 +352,21 @@ void main(){
     },
     frame(s) {
       /* film runs at full speed, slows as the drop lands, and picks up again */
-      if (owed) word();
+      if (owed) spell();
       const rd = Math.min(s.dt, .034); let past = -1, dt = rd;
       if (!landed) {
         age += rd; even = s.dt < .026 ? even + 1 : 0;
         /* the lens is thrown back once the pictures come evenly, and lets go of the sun when all that follows is built */
         if (go > 0 || age > .40 && even > 5 || age > 1.3) go += rd; if (armed && go > HOLD) { cue += rd; slide += rd * 2.6 * smooth(.48, 1.0, cue); tau += rd * smooth(GO, GO + .34, cue); }
         /* the eclipse lasts until everything the drop is about to set off is built */
-        if (!armed && age > .10 && raw && !owed && Object.values(all).every(p => p.ready())) {
+        if (asked) { if (++asked.n > 40 || gl.getQueryParameter(asked.q, gl.QUERY_RESULT_AVAILABLE)) { const v = asked.n <= 40 && !gl.getParameter(asked.x.GPU_DISJOINT_EXT) ? gl.getQueryParameter(asked.q, gl.QUERY_RESULT) / 1e6 * 4 : 0; best = v && best ? Math.min(v, best) : v || best; gl.deleteQuery(asked.q); asked.o.free(); asked = null; if (++tests < 2) this.time(); else { if (best) judge(best); armed = true; } } }
+        else if (!armed && age > .10 && raw && !owed && Object.values(all).every(p => p.ready())) {
           if (!MOMENTS) { MOMENTS = kit.target(gl, SPLASH.w * SPLASH.cols, SPLASH.h * SPLASH.n / SPLASH.cols); if (raw !== 'none') { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, raw); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); run(SOFTEN, MOMENTS, { T: { t, i: 0 } }); gl.deleteTexture(t); raw.close?.(); } }
           /* everything the splash needs runs once out of sight, two steps a picture, so nothing trips as the drop lands */
           const once = [[HANG, null], [SHOT, div], [CURL, curl], [FLOW, vel.b], [DIV, div], [PRES, pre.b], [GRAD, vel.b], [DYE, dye.b], [PAGE, null], [FISH, null], [LAY, null]];
           for (let k = 0; k < 8; k++) { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, N); }
           for (const [P, to] of once.slice(warm, warm + 2)) { kit.into(gl, to, W, H); P.set({ dt: 0 }); kit.tri(gl); }
-          warm += 2; if (warm >= once.length) { armed = true; if (raw !== 'none') this.time(); }
+          warm += 2; if (warm >= once.length) { if (raw !== 'none') this.time(); else armed = true; }
         }
         film = real = FALL - .001; if (height() <= RW) { film = real = FALL; past = 0; land(); disc?.free(); disc = null; }
       } else {
@@ -405,9 +411,10 @@ void main(){
     time() {
       const o = kit.target(gl, Math.round(W / 2), Math.round(H / 2)), px = new Float32Array(4), wait = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, o.f); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, px); return performance.now(); };
       const top = { dt: 0, asp, time: clock, N: { t: N, i: 7 }, T: { t: dye.a.t, i: 0 }, k0: PIG[0], k1: PIG[1], k2: PIG[2], rip: { v4: new Float32Array(NRIP * 4) } };
-      this.shot(top, .30, .30, o); const a = wait(); this.shot(top, .30, .30, o); const full = (wait() - a) * 4; o.free(); fine = Math.max(.6, Math.min(1, Math.sqrt(BUDGET / full))); if (fine > .92) fine = 1;
+      const x = gl.getExtension('EXT_disjoint_timer_query_webgl2'); this.shot(top, .30, .30, o); if (x) { const q = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, q); this.shot(top, .30, .30, o); gl.endQuery(x.TIME_ELAPSED_EXT); asked = { q, x, o, n: 0 }; return; }
+      const a = wait(); this.shot(top, .30, .30, o); const full = (wait() - a) * 4; o.free(); judge(full); armed = true;
     },
-    get fine() { return fine; },
+    get fine() { return fine; }, get want() { return want; },
     /* the one camera, from the eclipse to the page: how far it looks down, how much it sees, how high it aims */
     view(t) {
       const tall = Math.min(1, asp / 1.2), base = Math.min(.95, .72 / Math.pow(tall, .32)), mix = (a, b, x) => a + (b - a) * x, up = smooth(.15, 1.05, t), rise = 1 - Math.pow(1 - up, 1.6), ph0 = .30;

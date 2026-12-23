@@ -166,7 +166,7 @@ void main(){vec2 p=vec2(tc.x*asp,tc.y),e=1./vec2(textureSize(V,0));vec2 g=vec2(t
   const NSEG = 64, line = []; for (let i = 0; i < 9; i++) for (let k = 0; k < NSEG; k++) { const at = f => { const q = between(stops[i], stops[i + 1], f), h = high(i) * 4 * f * (1 - f) + .004; return [...q, h]; }, a = at(k / NSEG), b = at((k + 1) / NSEG), c = at(Math.min(1.02, (k + 2) / NSEG)), t0 = i + k / NSEG, t1 = i + (k + 1) / NSEG; for (const [p, q, s, t] of [[a, b, -1, t0], [a, b, 1, t0], [b, c, -1, t1], [b, c, -1, t1], [a, b, 1, t0], [b, c, 1, t1]]) line.push(...p, ...q, s, t); }
   const vao = gl.createVertexArray(), buf = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(line), gl.STATIC_DRAW); [[0, 4, 0], [1, 4, 16], [2, 2, 32]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, at); }); gl.bindVertexArray(null);
 
-  const N = kit.noise(gl), maps = {}, words = {}, art = []; const MANY = 9000, FILL = 3600; let rip, vel, pre, dye, div, curl, paper, dark, W = 0, H = 0, tick = 0;
+  const N = kit.noise(gl), maps = {}, words = {}, art = []; let part = null; const MANY = 9000, FILL = 3600; let rip, vel, pre, dye, div, curl, paper, dark, W = 0, H = 0, tick = 0;
   const run = (Pg, to, o) => { kit.into(gl, to, W, H); Pg.set({ asp: W / H, H1: H, N: { t: N, i: 7 }, ...o }); kit.tri(gl); };
   const wetTex = canvas => { const t = kit.tex(gl, 1, 1, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE); kit.upload(gl, t, canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); return t; };
   const api = {
@@ -181,7 +181,15 @@ void main(){vec2 p=vec2(tc.x*asp,tc.y),e=1./vec2(textureSize(V,0));vec2 g=vec2(t
       const x = gl.getExtension('EXT_texture_filter_anisotropic'); if (x) gl.texParameteri(gl.TEXTURE_2D, x.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); maps[k] = t;
     },
     art(i, b) { const t = kit.tex(gl, 1, 1, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); art[i] = t; },
-    word(k, canvas) { if (words[k]) gl.deleteTexture(words[k]); words[k] = wetTex(canvas); },
+    word(k, canvas, i, n) {
+      if (!n) { if (words[k]) gl.deleteTexture(words[k]); words[k] = wetTex(canvas); return; }
+      const w = canvas.width, h = canvas.height, y0 = Math.round(h * i / n), y1 = Math.round(h * (i + 1) / n);
+      if (!i) { part = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, part); gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, gl.RGBA8, w, h); }
+      gl.bindTexture(gl.TEXTURE_2D, part);
+      if (i < n) { gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, h - y1, w, y1 - y0, gl.RGBA, gl.UNSIGNED_BYTE, canvas.getContext('2d').getImageData(0, y0, w, y1 - y0)); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); return; }
+      gl.generateMipmap(gl.TEXTURE_2D); for (const [p, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, p, v);
+      if (words[k]) gl.deleteTexture(words[k]); words[k] = part; part = null;
+    },
     place, pose, see, stops,
     size(w, h) {
       W = w; H = h; const a = w / h; for (const g of [rip, vel, pre, dye, div, curl, paper, dark]) g?.free(); const sz = k => a > 1 ? [Math.round(k * a), k] : [k, Math.round(k / a)];
